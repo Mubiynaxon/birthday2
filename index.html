@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>🎉 Tug‘ilgan kun muborak!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  text-align:center;
+  overflow-x:hidden;
+}
+.card {
+  background: rgba(0,0,0,0.45);
+  padding:35px;
+  border-radius:20px;
+  max-width:520px;
+  width:100%;
+  box-shadow:0 0 30px rgba(0,0,0,0.6);
+  opacity:1;
+  transition: opacity 1s ease;
+}
+.fade-out { opacity:0; }
+h1 { font-size:2.2em; margin-bottom:10px; }
+.code {
+  background:#111;
+  padding:15px;
+  border-radius:10px;
+  margin-top:20px;
+  font-family:monospace;
+  color:#00ffcc;
+  text-align:left;
+}
+button:hover {
+  background:#ffcc00;
+  transform: scale(1.05);
+  transition: 0.3s;
+}
+button {
+  margin-top:25px;
+  padding:12px 28px;
+  font-size:16px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  background:#00ffcc;
+  color:#000;
+}
+video {
+  width:100%;
+  border-radius:15px;
+  display:none;
+}
+#fakeError { display:none; font-size:1.2em; color:red; margin-top:20px; }
+#secretText {
+  display:none;
+  margin-top:20px;
+  color:#ffd700;
+  font-size:1.3em;
+  font-weight:bold;
+}
+#continuousEmojiShower, #emojiShower {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:9999;
+  overflow:hidden;
+}
+.emoji {
+  position:absolute;
+  font-size:12px;
+  user-select:none;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>🎂 Tug‘ilgan kuningiz bilan tabriklayman!</h1>
+  <p>Bu sayt tasodif emas.<br>Bu — faqat <b>siz</b> uchun yozilgan :) 💻✨</p>
+
+  <div class="code">
+    while(life.isAwesome()) {<br>
+    &nbsp;&nbsp;code();<br>
+    &nbsp;&nbsp;dream();<br>
+    &nbsp;&nbsp;neverGiveUp();<br>
+    }
+  </div>
+
+  <button id="surpriseBtn">🎁 Syurprizni ochish</button>
+
+  <div id="fakeError">Error 404: Page not found...</div>
+
+  <video id="video1" controls></video>
+  <video id="video2" controls></video>
+
+  <div id="secretText"></div>
+</div>
+
+<div id="continuousEmojiShower"></div>
+<div id="emojiShower"></div>
+
+<script>
+// ===== Continuous small emoji shower =====
+function startContinuousEmojiShower() {
+  const container = document.getElementById('continuousEmojiShower');
+  const emojis = ['🎉','🎊','💛','💙','💚','💜','✨','⭐','🔥','🌈'];
+
+  setInterval(() => {
+    const e = document.createElement('div');
+    e.className = 'emoji';
+    e.style.top = '-20px';
+    e.style.left = Math.random() * window.innerWidth + 'px';
+    e.style.fontSize = (8 + Math.random() * 16) + 'px';
+    e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    container.appendChild(e);
+    const duration = 4000 + Math.random()*3000;
+    const anim = e.animate([
+      { transform: 'translateY(0px)', opacity:1 },
+      { transform: `translateY(${window.innerHeight + 50}px)`, opacity:0 }
+    ], { duration: duration, iterations:1 });
+    anim.onfinish = () => e.remove();
+  }, 100);
+}
+
+window.addEventListener('load', startContinuousEmojiShower);
+
+// ===== Emoji shower (video tugagach) =====
+function emojiShower(){
+  const container=document.getElementById('emojiShower');
+  const emojis = ['🎉','🎊','💛','💙','💚','💜','✨','⭐','🔥','🌈'];
+  for(let i=0;i<50;i++){
+    const e=document.createElement('div');
+    e.className='emoji';
+    e.style.top='-30px';
+    e.style.left=Math.random()*window.innerWidth+'px';
+    e.style.fontSize=(15+Math.random()*25)+'px';
+    e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    container.appendChild(e);
+    const duration=2000+Math.random()*2000;
+    e.animate([
+      {transform:'translateY(0px)', opacity:1},
+      {transform:`translateY(${window.innerHeight+50}px)`, opacity:0}
+    ], {duration:duration, iterations:1});
+    setTimeout(()=>e.remove(),duration);
+  }
+}
+
+// ===== Typewriter =====
+function typeWriter(text, element, speed=50){
+  element.innerHTML="";
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      element.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }
+  }
+  typing();
+}
+
+// ===== Main function =====
+document.getElementById('surpriseBtn').addEventListener('click', async () => {
+  const card=document.getElementById('card');
+  const fakeError=document.getElementById('fakeError');
+  const v1=document.getElementById('video1');
+  const v2=document.getElementById('video2');
+  const secret=document.getElementById('secretText');
+
+  card.classList.add('fade-out');
+
+  setTimeout(()=>{
+    card.style.display='none';
+    fakeError.style.display='block';
+
+    setTimeout(async ()=>{
+      fakeError.style.display='none';
+      card.style.display='block';
+      card.classList.remove('fade-out');
+
+      // 1-video
+      v1.src="video1.mp4";
+      v1.style.display='block';
+      v1.muted=false;
+      await v1.requestFullscreen?.();
+      await v1.play().catch(()=>{});
+
+      // 1-video tugagach, 2-video fullscreen
+      v1.onended = async () => {
+        v2.src="video2.mp4";
+        v2.style.display='block';
+        v2.muted=false;
+        await v2.requestFullscreen?.();
+        await v2.play().catch(()=>{});
+
+        v2.onended = async () => {
+          if(document.fullscreenElement) await document.exitFullscreen();
+          secret.style.display='block';
+          typeWriter("Barcha niyyat qilga orzularingizga erishasiz — sizga ishonaman! 🚀", secret, 50);
+          emojiShower();
+        };
+      };
+    },2000);
+  },1000);
+});
+</script>
+
+</body>
+</html>
